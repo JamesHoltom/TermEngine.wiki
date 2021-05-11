@@ -4,34 +4,50 @@
 
 ### ivec2
 
-### uvec2
-
-### Color
+### vec3
 
 ### Glyph
 
-### GlyphSet
+### Object
 
-### Scene
+## Events
+
+### Init
+
+### Loop
+
+### Quit
 
 ## Globals
 
-### activeScene
+### mouse.LEFT
 
-### mousePosition
+### mouse.MIDDLE
 
-### mouseMovement
+### mouse.RIGHT
+
+### mouse.position
+
+### mouse.movement
 
 ## Functions
 
-### mouseIsDown
+### mouse.isDown
 
-### mouseIsPressed
+### mouse.isPressed
 
-### mouseIsReleased
+### mouse.isReleased
 
-### keyIsDown
+### keyboard.isDown
 
-### keyIsPressed
+### keyboard.isPressed
 
-### keyIsReleased
+### keyboard.isReleased
+
+### wireframe.enable
+
+### wireframe.disable
+
+### getFileList
+
+### getFolderList
