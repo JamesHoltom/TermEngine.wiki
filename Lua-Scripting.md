@@ -12,42 +12,48 @@
 
 ## Events
 
-### Init
+### Init() => `boolean`
 
-### Loop
+### Loop(`float` _timestep_)
 
-### Quit
+### Quit() => `boolean`
 
 ## Globals
 
-### mouse.LEFT
+### mouse.LEFT => `integer`
 
-### mouse.MIDDLE
+### mouse.MIDDLE => `integer`
 
-### mouse.RIGHT
+### mouse.RIGHT => `integer`
 
-### mouse.position
+### mouse.position => `ivec2`
 
-### mouse.movement
+### mouse.movement => `ivec2`
 
 ## Functions
 
-### mouse.isDown
+### mouse.isDown(`integer` _button_) => `boolean`
 
-### mouse.isPressed
+### mouse.isPressed(`integer` _button_) => `boolean`
 
-### mouse.isReleased
+### mouse.isReleased(`integer` _button_) => `boolean`
 
-### keyboard.isDown
+### keyboard.isDown(`string` _key_) => `boolean`
 
-### keyboard.isPressed
+### keyboard.isPressed(`string` _key_) => `boolean`
 
-### keyboard.isReleased
+### keyboard.isReleased(`string` _key_) => `boolean`
 
-### wireframe.enable
+### wireframe.enable()
 
-### wireframe.disable
+### wireframe.disable()
 
-### getFileList
+### getFileList(`string` _directory_) => `Array<string>`
 
-### getFolderList
+### getFolderList(`string` _directory_) => `Array<string>`
+
+### addBox(`string` _name_, `vec2` _position_, `ivec2` _size_, `Glyph` _content_) => `Object`
+
+### addOutlinedBox(`string` _name_, `vec2` _position_, `ivec2` _size_, `Glyph` _content_) => `Object`
+
+### addText(`string` _name_, `vec2` _position_, `ivec2` _size_, `string` _text_, `vec3` _foreground_color_, `vec3` _background_color_) => `Object`
