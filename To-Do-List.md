@@ -1,6 +1,3 @@
-To-Do List
-==========
-
 - ~~Add the concept of a resizable and movable `View`.~~
 - ~~Allow the setting of different fonts.~~
 - Add `project.load()`, `project.reload()` and `project.unload()` functions to `ScriptInterface`.
