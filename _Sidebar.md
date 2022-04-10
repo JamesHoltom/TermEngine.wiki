@@ -1,9 +1,10 @@
 TermEngine
 ===
 
+* [Home](https://github.com/JamesHoltom/TermEngine/wiki/Home)
 * Tutorials
-  * [00: Hello World!](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-00-helloworld)
-  * [01: Working with Glyphs & Objects](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-01-objects)
+  * [00: Hello World!](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-00:-Hello-World!)
+  * [01: Working with Glyphs & Objects](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-01:-objects)
   * [02: Adding Colour](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-02-colours)
   * [03: Timesteps and Timers](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-03-timing)
   * 04: Using the keyboard and mouse
