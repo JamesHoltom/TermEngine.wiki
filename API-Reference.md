@@ -128,6 +128,13 @@ Fires when the mouse moves.
 - *file.getFileList( directory `string` )* `array` Returns a list of files in the given *directory*, relative to the project path.
 - *file.getFolderList( directory `string` )* `array` Returns a list of folders in the given *directory*, relative to the project path.
 
+### font
+- *font.set( filename `string`, size `number` )* `void` Sets the font to use when rendering *Glyph*s.
+- *font.path()* `string` Gets the path to the font in use.
+- *font.size()* `number` Gets the size of the font in use, in pixels (px).
+- *font.defaultPath()* `string` Gets the path to the default font.
+- *font.defaultSize()* `number` Gets the default font size.
+
 ### fps
 - *fps.print()* `void` Prints framerate information to the log.
 - *fps.average()* `number` Returns the average framerate of the program.
