@@ -2,9 +2,8 @@
 - Finish Sudoku game.
 - Add Minesweeper.
 
-- Add functions to get/set window title.
 - Add newline handling to *TextObject*.
-- Add the concept of a resizable and movable *View* and a *Scene*.
+- Add the concept of a *Scene* (multiple windows, is this needed?).
 - Add *project.load()*, *project.reload()* and *project.unload()* functions to *ScriptInterface*.
 - Set up *Audio* class.
 - Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
