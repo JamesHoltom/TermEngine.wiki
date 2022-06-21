@@ -1,3 +1,3 @@
 This is a tutorial page.
 
-[[/images/Tutorial_03.webm]]
+[[https://github.com/JamesHoltom/TermEngine/wiki/images/Tutorial_03.webm]]

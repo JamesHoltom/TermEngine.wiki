@@ -1,3 +1,3 @@
 This is a tutorial page.
 
-[[/images/Tutorial_02.png]]
+[[https://github.com/JamesHoltom/TermEngine/wiki/images/Tutorial_02.png]]
