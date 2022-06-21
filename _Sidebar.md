@@ -12,7 +12,7 @@ Tutorials
 * [01: Working with Glyphs & Objects](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-01:-Working-with-Glyphs-&-Objects)
 * [02: Adding Colour](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-02:-Adding-Colour)
 * [03: Timesteps and Timers](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-03:-Timesteps-and-Timers)
-* 04: Using the keyboard and mouse
+* [04: Using the keyboard and mouse](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-04:-Using-the-keyboard-and-mouse)
 * 05: Event handling
 * 06: Debugging
 * 07: Using Resources
