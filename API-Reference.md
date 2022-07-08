@@ -44,14 +44,14 @@ A 3-dimensional vector, that takes floating-point numbers.
 - *b* `number` Alias for *z*.
 
 ### Glyph
-- *Glyph( character `string`, foreground_color `vec3`, background_color `vec3` )*
+- *Glyph( character `string`, foreground_colour `vec3`, background_colour `vec3` )*
 
-Represents a character on the window, combined with its foreground/background colors.
+Represents a character on the window, combined with its foreground/background colours.
 
 **Parameters**
 - *character* `string` The character assigned to this *Glyph*.
-- *foreground_color* `vec3` The text colour of the *Glyph*.
-- *background_color* `vec3` The background colour of the *Glyph*.
+- *foreground_colour* `vec3` The text colour of the *Glyph*.
+- *background_colour* `vec3` The background colour of the *Glyph*.
 
 ### Object
 - *Object( position `vec2`, size `ivec2` )*
@@ -146,8 +146,8 @@ Fires when the mouse moves.
 ### glyphs
 - *glyphs.size* `vec2` Returns the size of glyphs, in pixels (px).
 - *glyphs.NO_CHARACTER* `string` Represents a *Glyph* having no character.
-- *glyphs.DEFAULT_FG* `vec3` The default text colour for *Glyph*s.
-- *glyphs.DEFAULT_BG* `vec3` The default background colour for *Glyph*s.
+- *glyphs.DEFAULT_FOREGROUND_COLOUR* `vec3` The default text colour for *Glyph*s.
+- *glyphs.DEFAULT_BACKGROUND_COLOUR* `vec3` The default background colour for *Glyph*s.
 
 ### keyboard
 - *keyboard.isDown( key `string` )* `boolean` Checks if a key is being held down.

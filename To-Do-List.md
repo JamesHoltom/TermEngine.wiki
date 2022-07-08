@@ -2,10 +2,10 @@
 - Finish Sudoku game.
 - Add Minesweeper.
 
-- Add newline handling to *TextObject*.
-- Add the concept of a *Scene* (multiple windows, is this needed?).
+- Add the concept of *Particle*s.
+- Add the concept of a *Scene* (i.e. multiple windows).
 - Add *project.load()*, *project.reload()* and *project.unload()* functions to *ScriptInterface*.
+- Add JSON serialisation.
 - Set up *Audio* class.
 - Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
-- Add the ability to read to/write from files.
-- Add event handling to *Object*'s(?).
+- Add event handling to *Object*'s.
