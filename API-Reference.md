@@ -117,6 +117,35 @@ A 4-dimensional vector, that takes floating-point numbers.
 - *ceil()* `number` Returns the vector, with the components rounded up to their integer values.
 - *round()* `number` Returns the vector, with the components rounded to the nearest integer values.
 
+## Classes
+
+### Audio
+- *Audio( filepath `string`, type `string` )*
+
+Represents an audio file. Requires a type of either:
+
+- "_static_": Statically loads the audio into memory. Preferred for small sound files, as larger files will block the program.
+- "_stream_": Streams a portion of the audio into memory at a time. Preferred for larger music files.
+
+**Parameters**
+- *filepath* `string` The filepath to the audio file.
+- *playing* `boolean` Is the audio playing?
+- *paused* `boolean` Is the audio paused?
+- *looping* `boolean` Does the audio loop?
+- *cursor* `number` The cursor (i.e. current position) of the audio, in seconds.
+- *length* `number` The length of the audio, in seconds.
+- *pan* `number` Gets/sets the amount of panning in the audio. Accepts a value in between -1.0 and 1.0, and defaults at 0.0.
+- *pitch* `number` Gets/sets the pitch of the audio. Accepts any value above 0.0, and defaults at 1.0.
+- *position* `vec2` Gets/sets the position of the audio.
+- *volume* `number` Gets/sets the volume. Accepts any value above 0.0 and 1.0, with higher values amplifying the volume.
+
+**Functions**
+- *play()* `void` Plays the audio.
+- *stop()* `void` Stops the audio.
+- *pause()* `void` Pauses the audio.
+- *resume()* `void` Resumes the audio.
+- *release()* `void` Destroys the audio resource.
+
 ### Glyph
 - *Glyph( character `string`, foreground_colour `vec3`, background_colour `vec3` )*
 
@@ -139,32 +168,6 @@ Represents an object, or a collection of *Glyph*s.
 
 **Functions**
 - *release()* `void` Destroys the object and removes it from the window.
-
-### Audio
-- *Audio( filepath `string`, type `string` )*
-
-Represents an audio file. Requires a type of either:
-
-- "_static_": Statically loads the audio into memory. Preferred for small sound files, as larger files will block the program.
-- "_stream_": Streams a portion of the audio into memory at a time. Preferred for larger music files.
-
-**Parameters**
-- *filepath* `string` The filepath to the audio file.
-- *playing* `boolean` Is the audio playing?
-- *paused* `boolean` Is the audio paused?
-- *looping* `boolean` Does the audio loop?
-- *length* `number` The length of the audio, in seconds.
-- *frames* `number` The length of the audio, in frames.
-- *pan* `number` Gets/sets the amount of panning in the audio.
-- *pitch* `number` Gets/sets the pitch of the audio.
-- *position* `vec2` Gets/sets the position of the audio.
-
-**Functions**
-- *play()* `void` Plays the audio.
-- *stop()* `void` Stops the audio.
-- *pause()* `void` Pauses the audio.
-- *resume()* `void` Resumes the audio.
-- *release()* `void` Destroys the audio resource.
 
 ## Events
 

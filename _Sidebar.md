@@ -7,6 +7,7 @@ TermEngine
 ***
 
 Tutorials
+===
 
 * [00: Hello World!](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-00:-Hello-World!)
 * [01: Working with Glyphs & Objects](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-01:-Working-with-Glyphs-&-Objects)
