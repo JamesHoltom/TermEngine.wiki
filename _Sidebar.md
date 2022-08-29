@@ -16,17 +16,16 @@ Tutorials
   * [02b: Colour](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-02b:-Working-with-Colour)
 * [03: Timesteps and Timers](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-03:-Timesteps-and-Timers)
 * [04: Using the keyboard and mouse](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-04:-Using-the-keyboard-and-mouse)
-* 05: Event handling
-* 06: Debugging
+* [05: Event handling](https://github.com/JamesHoltom/TermEngine/wiki/Tutorial-05:-Event-handling)
+* 06: Serialisation
 * 07: Using resources:
   * 07a: Using different fonts
   * 07b: Setting a background image
   * 07c: Playing sounds and music
   * 07d: Working with files
-* 08: Multiple windows
-* 09: Other features
-  * 09a: vON Serialisation
-  * 09b: Animated Objects
+* 08: Planned features
+  * 08a: Animated Objects
+  * 08b: Multiple windows
 
 
 [API Reference](https://github.com/JamesHoltom/TermEngine/wiki/API-Reference)

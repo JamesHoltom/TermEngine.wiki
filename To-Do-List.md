@@ -6,7 +6,6 @@
 - Add the concept of a *Scene* (i.e. multiple windows).
 - Add *project.load()*, *project.reload()* and *project.unload()* functions to *ScriptInterface*.
 - Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
-- Add event handling to *Object*'s.
 - Add iterators to *Object*s.
 - Add *Shader* as a resource.
   - Abstract the texture part of *Background* into a *ShaderTexture* class.
