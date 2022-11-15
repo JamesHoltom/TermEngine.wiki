@@ -124,10 +124,10 @@ A 4-dimensional vector, that takes floating-point numbers.
 
 Represents an audio file. Requires a type of either:
 
-- "_static_": Statically loads the audio into memory. Preferred for small sound files, as larger files will block the program.
-- "_stream_": Streams a portion of the audio into memory at a time. Preferred for larger music files.
+- "*static*": Statically loads the audio into memory. Preferred for small sound files, as larger files will block the program.
+- "*stream*": Streams a portion of the audio into memory at a time. Preferred for larger music files.
 
-**Parameters**
+**Properties**
 - *filepath* `string` The filepath to the audio file.
 - *playing* `boolean` Is the audio playing?
 - *paused* `boolean` Is the audio paused?
@@ -146,30 +146,141 @@ Represents an audio file. Requires a type of either:
 - *resume()* `void` Resumes the audio.
 - *release()* `void` Destroys the audio resource.
 
-### Glyph
-- *Glyph( character `string`, foreground_colour `vec3`, background_colour `vec3` )*
+### EventListener
+- *EventListener( event_type `string`, callback( self `userdata`, data `table` ) => `void` )*
+
+Listens for events, and triggers a callback function when that event is emitted.
+
+Callback functions are defined with the following parameters:
+- *self* `userdata` A reference to the event listener.
+- *data* `table` The data passed to the event.
+
+**Properties**
+- *active* `boolean` Is the event listener actively listening for events?
+- *type* `string` The type of event being listened for.
+
+**Functions**
+- *trigger( data `table` )* `void` Emits the event with the given data.
+- *release()* `void` Destroys the event listener.
+
+### Character
+- *Character()*
+- *Character( character `Character` )*
+- *Character( character `string`, foreground_colour `vec3`, background_colour `vec3` )*
 
 Represents a character on the window, with its foreground/background colours.
 
-**Parameters**
-- *character* `string` The character assigned to this *Glyph*.
-- *foreground_colour* `vec3` The text colour of the *Glyph*.
-- *background_colour* `vec3` The background colour of the *Glyph*.
+**Properties**
+- *character* `string` The character assigned to this character.
+- *foreground_colour* `vec3` The text colour of the character.
+- *background_colour* `vec3` The background colour of the character.
 
 ### Object
-- *Object( position `vec2`, size `ivec2` )*
+- *Object( position `ivec2`, size `ivec2` )*
 
-Represents an object, or a collection of *Glyph*s.
+Represents an object, or a collection of *Character*s.
 
-**Parameters**
-- *position* `vec2` The position of the *Object* in the window.
-- *size* `ivec2` The number of rows/columns that represent the *Object*.
+**NB**: Any *Character*s with an empty character (i.e. '') are not drawn, background colour and all.  To render the background colour, set the character to a space (i.e. ' ').
+
+**Properties**
+- *position* `ivec2` The position of the object in the window.
+- *size* `ivec2` The number of rows/columns that represent the object.
 - *active* `boolean` Is this object active?
+- *data* `table` Returns the *Character* data in the object.
+
+**Functions**
+- *set( func( data `table`, index `number`, character `Character` ) => `void` )* `void` Runs a user-defined function on every *Character* in the object.
+- *release()* `void` Destroys the object and removes it from the window.
+
+### BoxObject
+- *BoxObject( position `ivec2`, size `ivec2` )*
+
+Built on top of *Object* to make drawing boxes simpler.
+
+**Properties**
+- *position* `ivec2` The position of the object in the window.
+- *size* `ivec2` The number of rows/columns that represent the object.
+- *active* `boolean` Is this object active?
+- *fill* `Character` The character used for the fill of a box.
+- *outline* `Character` The character used for the outline of a box.
+
+**Functions**
+- *hasOutline()* `boolean` Does the object have an outline?
+- *unsetOutline()* `void` Removes the outline from the object.
+- *release()* `void` Destroys the object and removes it from the window.
+
+### TextObject
+- *TextObject( position `ivec2`, size `ivec2` )*
+
+Built on top of *Object* to make writing text simpler.
+
+**Properties**
+- *position* `ivec2` The position of the object in the window.
+- *size* `ivec2` The number of rows/columns that represent the object.
+- *active* `boolean` Is this object active?
+- *text* `string` The text being rendered to the object.
+- *fit_text* `boolean` Does the background colour fill the object bounds fully, or up to the text?
+- *fg_colour* `vec3` The colour to use when rendering the text.
+- *bg_colour* `vec3` The colour to use when rendering the background.
 
 **Functions**
 - *release()* `void` Destroys the object and removes it from the window.
 
-## Events
+### MenuOption
+- *MenuOption( title `string`, callback `function` )*
+
+Represents an option in a *MenuObject*.
+
+**Properties**
+- *title* `string` The title of the option.
+- *hovering* `boolean` Is this option being hovered over?
+- *fg_colour* `vec3` The default colour of the option text.
+- *bg_colour* `vec3` The default colour of the option background.
+- *fg_colour_hover* `vec3` The colour of the option text when hovered over.
+- *bg_colour_hover* `vec3` The colour of the option background when hovered over.
+
+**Functions**
+- *fire()* `void` Triggers the callback function for this option.
+
+### MenuObject
+- *MenuObject( position `vec2` )*
+
+Built on top of *Object* to make menus simpler to setup.
+
+**Properties**
+- *position* `vec2` The position of the object in the window.
+- *size* `ivec2` The number of rows/columns that represent the object.
+- *active* `boolean` Is this object active?
+- *option_size* `ivec2` The size of each option.
+- *options* `table` Returns the list of *MenuOption*s in the object.
+- *active_object* `MenuObject` Returns the *MenuOption* being hovered over.
+- *active_option* `number` The index of the *MenuOption* being hovered over.
+
+**Functions**
+- *addOption( _index `number`, _params `table` )* `void` Adds an option to the specified index. *_params* takes a *title* and a *callback*.
+- *removeOption( _index `number` )* Removes an option from the object with the given index.
+- *release()* `void` Destroys the object and removes it from the window.
+
+### Timer
+- *Timer()*
+
+Used to measure the duration of time between when the _Timer_ is started/paused/stopped.
+
+**Properties**
+- *started* `boolean` Is the timer running?
+- *paused* `boolean` Is the timer paused?
+- *duration* `number` The amount of time the timer has been running for, in milliseconds (ms).
+- *paused_duration* `number` The amount of time the timer has been paused for, in milliseconds (ms).
+
+**Functions**
+- *start()* `void` Starts the timer.
+- *stop()* `void` Stops the timer.
+- *pause()* `void` Pauses the timer.
+- *resume()* `void` Resumes the timer.
+- *intervalMs()* `number` Returns the amount of time, in milliseconds (ms), since the timer was started or since this function was last called.
+- *intervalSecs()* `number` Returns the amount of time, in seconds, since the timer was started or since this function was last called.
+
+## Functions / Variables
 
 ### Init
 *Init()* `boolean` 
@@ -190,43 +301,6 @@ Fires when the user closes TermEngine.
 
 If *false* is returned here, the application will not close.
 
-### OnKeyDown
-*OnKeyDown( key `string` )* `void`
-
-Fires when a *key* is held down.
-
-### OnKeyPress
-*OnKeyPress( key `string` )* `void`
-
-Fires when a *key* has been pressed.
-
-### OnKeyRelease
-*OnKeyRelease( key `string` )* `void`
-
-Fires when a *key* has been released.
-
-### OnMouseDown
-*OnMouseDown( button `number` )* `void`
-
-Fires when a mouse *button* is held down.
-
-### OnMousePress
-*OnMousePress( button `number` )* `void`
-
-Fires when a mouse *button* has been pressed.
-
-### OnMouseRelease
-*OnMouseRelease( button `number` )* `void`
-
-Fires when a mouse *button* has been released.
-
-### OnMouseMove
-*OnMouseMove( delta `ivec2` )* `void`
-
-Fires when the mouse moves.
-
-## Functions / Variables
-
 ### audio
 - *audio.trigger( filepath `string` )* `void` Plays an audio file, without making it a resource.
 - *audio.count()* `number` Returns the number of loaded audio resources.
@@ -236,32 +310,42 @@ Fires when the mouse moves.
 - *background.set( filepath `string` )* `void` Sets the background image to display in the back of the window.
 - *background.remove()* `void` Removes the background image.
 
-### file
-- *file.getFileList( directory `string` )* `array` Returns a list of files in the given *directory*, relative to the project path.
-- *file.getFolderList( directory `string` )* `array` Returns a list of folders in the given *directory*, relative to the project path.
+### event
+- *event.countListeners( type `string` )* `number` Returns the number of created listeners for the given event type.
+- *event.clearListeners( type `string` )* `void` Destroys all listeners for the given event type.
+- *event.getListenerTypes()* `table` Returns a list of event types with event listeners attached.
 
 ### font
-- *font.set( filepath `string`, size `number` )* `void` Sets the font to use when rendering *Glyph*s.
-- *font.isSquare()* `boolean` Checks if *Glyph*s will be rendered as squares (equal to the font height), or to fit the font.
-- *font.path()* `string` Gets the path to the font in use.
-- *font.size()* `number` Gets the size of the font in use, in pixels (px).
-- *font.defaultPath()* `string` Gets the path to the default font.
-- *font.defaultSize()* `number` Gets the default font size.
-- *font.tabSize* `number` The number of spaces that represent a tab.
+- *font.set( filepath `string`, size `number` )* `void` Sets the font to use when rendering *Character*s.
+- *font.isSquare()* `boolean` Checks if *Character*s will be rendered as squares (equal to the font height), or to fit the font.
+- *font.getPath()* `string` Returns the path to the font in use.
+- *font.getSize()* `number` Returns the font size, in pixels (px).
+- *font.getCharacterSize()* `ivec2` Returns the size of a character's texture, in pixels (px).
+- *font.setCharacterSize()* `void` Sets the size to render a character at, in pixels (px).
+- *font.resetCharacterSize()* `void` Resets the texture size to the default for the font.
+- *font.getDefaultPath()* `string` Returns the path to the default font.
+- *font.getDefaultSize()* `number` Returns the default font size.
+- *font.getTabSize* `number` Returns the number of spaces that represent a tab.
 
 ### fps
 - *fps.print()* `void` Prints framerate information to the log.
-- *fps.average()* `number` Returns the average framerate of the program.
+- *fps.getAverage()* `number` Returns the average framerate of the program.
 - *fps.usingTarget()* `boolean` Returns if a target framerate is set.
 - *fps.getTarget()* `number` Returns the target framerate, or *0* if disabled.
 - *fps.setTarget( target `number` )* `void` Sets the target framerate. Setting it to *0* will disable the target framerate.
-- *fps.frames()* `number` Returns the number of frames since the program started.
+- *fps.getFrames()* `number` Returns the number of frames since the program started.
 
-### glyphs
-- *glyphs.size* `vec2` Returns the size of glyphs, in pixels (px).
-- *glyphs.NO_CHARACTER* `string` Represents a *Glyph* having no character.
-- *glyphs.DEFAULT_FOREGROUND_COLOUR* `vec3` The default text colour for *Glyph*s.
-- *glyphs.DEFAULT_BACKGROUND_COLOUR* `vec3` The default background colour for *Glyph*s.
+### fs
+- *fs.read( filename `string` )* `string` Reads and returns the contents of the given file.
+- *fs.write( filename `string`, data `string`, append `boolean` )* `void` Writes (and optionally appends) data to the given file.
+- *fs.exists( filename `string` )* `boolean` Checks if the given file exists.
+- *fs.getFiles( directory `string` )* `array` Returns a list of files in the given *directory*, relative to the project path.
+- *fs.getFolders( directory `string` )* `array` Returns a list of folders in the given *directory*, relative to the project path.
+
+### characters
+- *characters.NO_CHARACTER* `string` Represents a *Character* having no character.
+- *characters.DEFAULT_FOREGROUND_COLOUR* `vec3` The default text colour for *Character*s.
+- *characters.DEFAULT_BACKGROUND_COLOUR* `vec3` The default background colour for *Character*s.
 
 ### keyboard
 - *keyboard.isDown( key `string` )* `boolean` Checks if a key is being held down.
@@ -272,22 +356,179 @@ Fires when the mouse moves.
 - *mouse.LEFT* `number` Represents the left mouse button.
 - *mouse.MIDDLE* `number` Represents the middle mouse button.
 - *mouse.RIGHT* `number` Represents the right mouse button.
-- *mouse.position* `ivec2` The position of the mouse, in pixels (px).
-- *mouse.movement* `ivec2` The amount of mouse movement since the last frame, in pixels (px).
+- *mouse.getPosition* `ivec2` Returns the position of the mouse, in pixels (px).
+- *mouse.getMovement* `ivec2` Returns the amount of mouse movement since the last frame, in pixels (px).
 - *mouse.isDown( button `number` )* `boolean` Checks if a button is being held down.
 - *mouse.isPressed( button `number` )* `boolean` Checks if a button has been pressed.
 - *mouse.isReleased( button `number` )* `boolean` Checks if a button has been released.
 
 ### objects
-- *objects.count()* `number` Returns the number of created objects.
+- *objects.getCount()* `number` Returns the number of created objects.
+- *objects.isDirty()* `boolean` Returns if any objects are dirty, and require a redraw.
 - *objects.dirty()* `void` Forces an update of all objects, redrawing them to the window.
-- *objects.is_dirty()* `boolean` 
 
-### random
-- *random.get()* `number` Returns a random number between *0* and *1*.
-- *random.get( range `number` )* `number` Returns a random number between *0* and `range`.
-- *random.get( range `number`, offset `number` )* `number` Returns a random number between `range` and `range + offset`.
+### project
+- *project.load( directory `string` )* `void` Loads the project at the given directory.
+- *project.reload()* `void` Reloads the current project.
+
+### view
+- *view.getPosition()* `vec2` Returns the position of the view in the window.
+- *view.setPosition( position `vec2` )* `void` Sets the position of the view in the window.
+- *view.getSize()* `ivec2` Returns the size of the view, in rows/columns.
+- *view.setSize( size `ivec2` )* `void` Sets the size of the view, in rows/columns.
+- *view.getIndexFromPosition()* `number` Returns the data index for the given position.
+- *view.getRowColFromPosition()* `ivec2` Returns the row/column for the given position.
+- *view.getPositionFromIndex()* `ivec2` Returns the position for the given data index.
+- *view.getRowColFromIndex()* `ivec2` Returns the row/column for the given data index.
+- *view.getIndexFromRowCol()* `number` Returns the data index for the given row/column.
+- *view.getPositionFromRowCol()* `ivec2` Returns the position for the given row/column.
+
+### window
+- *window.getPosition()* `ivec2` Returns the position of the window.
+- *window.setPosition( position `ivec2` )* `void` Sets the position of the window.
+- *window.centerPosition()* `void` Centers the window to the monitor.
+- *window.getSize()* `ivec2` Returns the size of the window, in pixels (px).
+- *window.setSize( size `ivec2` )* `void` Sets the size of the window, in pixels (px).
+- *window.fitToView()* `void` Fits the window size to the size of the view.
+- *window.isResizable()* `boolean` Can the window be resized by the user?
+- *window.setResizable( flag `boolean` )* `void` Sets if the window can be resized by the user.
+- *window.isMinimised()* `boolean` Is the window minimised?
+- *window.isMaximised()* `boolean` Is the window maximised?
+- *window.minimise()* `void` Minimises the window.
+- *window.maximise()* `void` Maximises the window.
+- *window.restore()* `void` Restores the window to its original size (before being minimised/maximised).
+- *window.isCaptured()* `boolean` Is the window capturing mouse input?
+- *window.setCapture( flag `boolean` )* `void` Sets if the window should capture mouse input.
+- *window.getClearColour()* `vec3` Returns the colour used to clear the window before rendering.
+- *window.setClearColour( colour `vec3` )* `void` Sets the colour to clear the window with before rendering.
+- *window.isVsync()* `boolean` Returns if vsync is enabled (i.e. is the frame rate tied to the user monitor's refresh rate?).
+- *window.setVsync( flag `boolean` )* `void` Sets if vsync is enabled.
 
 ### wireframe
 - *wireframe.enable()* `void` Enables wireframe mode. For debugging purposes.
 - *wireframe.disable()* `void` Disables wireframe mode.
+
+## Event Types
+
+### key_down
+
+Fires when the player presses a key.
+
+**Data Properties**
+- *key* `string` The name of the key being pressed.
+- *alt* `boolean` Is the left/right Alt key also being pressed?
+- *ctrl* `boolean` Is the left/right Ctrl key also being pressed?
+- *shift* `boolean` Is the left/right Shift key also being pressed?
+- *gui* `boolean` Is the Windows key also being pressed?
+- *capslock* `boolean` Is CapsLock enabled?
+- *numlock* `boolean` Is NumLock enabled?
+- *scrolllock* `boolean` Is ScrollLock enabled?
+
+### key_up
+
+Fires when the player releases a key.
+
+**Data Properties**
+- *key* `string` The name of the key being pressed.
+- *alt* `boolean` Is the left/right Alt key also being pressed?
+- *ctrl* `boolean` Is the left/right Ctrl key also being pressed?
+- *shift* `boolean` Is the left/right Shift key also being pressed?
+- *gui* `boolean` Is the Windows key also being pressed?
+- *capslock* `boolean` Is CapsLock enabled?
+- *numlock* `boolean` Is NumLock enabled?
+- *scrolllock* `boolean` Is ScrollLock enabled?
+
+### mouse_down
+
+Fires when the player presses a button on the mouse.
+
+**Data Properties**
+- *button* `number` The button that was pressed. See the [mouse variables](https://github.com/JamesHoltom/TermEngine/wiki/API-Reference#mouse) for button names.
+- *clicks* `number` The number of times the button was pressed. I.e. a single click returns 1, and a double click returns 2.
+- *position* `ivec2` The position of the mouse when the button was pressed.
+
+### mouse_up
+
+Fires when the player releases a button on the mouse.
+
+**Data Properties**
+- *button* `number` The button that was released. See the [mouse variables](https://github.com/JamesHoltom/TermEngine/wiki/API-Reference#mouse) for button names.
+- *clicks* `number` The number of times the button was pressed. I.e. a single click returns 1, and a double click returns 2.
+- *position* `ivec2` The position of the mouse when the button was released.
+
+### mouse_move
+
+Fires when the player moves the mouse.
+
+**Data Properties**
+- *movement* `ivec2` The amount the mouse has moved by.
+- *position* `ivec2` The new position of the mouse.
+
+### mouse_scroll
+
+Fires when the player moves the scroll wheel on the mouse.
+
+**Data Properties**
+- *movement* `ivec2` The amount the scroll wheel has moved by.
+
+### window_keyboard_focus
+
+Fires when the window gains keyboard focus.
+
+TODO: Explain the difference between mouse and keyboard focus.
+
+### window_keyboard_blur
+
+Fires when the window loses keyboard focus.
+
+TODO: Explain the difference between mouse and keyboard focus.
+
+### window_mouse_focus
+
+Fires when the window gains mouse focus.
+
+TODO: Explain the difference between mouse and keyboard focus.
+
+### window_mouse_blur
+
+Fires when the window loses mouse focus.
+
+TODO: Explain the difference between mouse and keyboard focus.
+
+### window_hidden
+
+Fires when the window is hidden.
+
+TODO: Explain what showing/hiding the window does.
+
+### window_shown
+
+Fires when the window is shown.
+
+TODO: Explain what showing/hiding the window does.
+
+### window_minimised
+
+Fires when the window is minimised.
+
+### window_maximised
+
+Fires when the window is maximised.
+
+### window_restored
+
+Fires when the window is restored to its original size.
+
+### window_moved
+
+Fires when the window is moved.
+
+**Data Properties**
+- *position* `ivec2` The new position of the window.
+
+### window_resized
+
+Fires when the window is resized.
+
+**Data Properties**
+- *size* `ivec2` The new size of the window.
