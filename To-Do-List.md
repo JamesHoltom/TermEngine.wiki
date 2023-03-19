@@ -1,13 +1,48 @@
-- Finish tutorial guide & examples.
-- Finish Sudoku game.
-- Add Minesweeper.
+# Todo List
 
-- Add the concept of *Particle*s.
-- Add the concept of a *Scene* (i.e. multiple windows).
-- Add *project.load()*, *project.reload()* and *project.unload()* functions to *ScriptInterface*.
-- Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
-- Add iterators to *Object*s.
-- Add *Shader* as a resource.
-  - Abstract the texture part of *Background* into a *ShaderTexture* class.
+- Finish tutorial guide & examples.
+- There is a percievable stutter in the window being re-drawn.
+  - Could be related to updating/loading the font texture?
+- Do a commenting run.
+  - Update the API documentation.
+    - Add *BaseObject* properties/functions.
+    - Add the *GameScene*, *Background*, *FontAtlas*, *ShaderProgram*, *Window* and serialisation properties/functions.
+    - Update the *MenuObject* and *MenuOption* properties/functions.
+- Add utility functions for converting time points in-between:
+  - Milliseconds (ms)
+  - Seconds (as floating-point)
+  - Stringified times (e.g. "h:m:s")
+  - Audio PCM frames (not to be made available in the API, only used for *Audio* functions)
+- Add a *CharacterSet* class.
+  - Bind the *IndexUtils* functions to this class.
+- Add validation to all `set`-type methods.
+- Add borderless support for non-default *GameScenes*.
+- Add function to retrieve objects by ID/type.
+- Make logging for font atlas, objects, etc. more verbose.
+- Set up Z-ordering for *Object*s, or implement layers.
+- Give *Texture* a usertype.
+- Figure out how to implement array uniforms in *rendering/ShaderProgram*.
+- Add support for getting command-line arguments.
+  - Add CL flag for hiding the default scene on startup.
 - Add support for rounding to *x* places.
-- Add text-align for *TextObject*s.
+- Add text-align, justification and RTL support for *TextObject*s.
+  - Add support for Unicode.
+- Add support for text-editing.
+  - Create a *FieldObject*, *ButtonObject*, etc.
+- Add bindable key-actions (can do this via Lua).
+- Add *project.load()* and *project.reload()* functions to *ScriptInterface*.
+- Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
+- Add the concept of *Particle*s.
+- Finish Sudoku game.
+- Finish Minesweeper.
+  - Implement flood-fill for revealing empty tiles.
+  - Add keybinds for starting new game, resizing board, etc.
+- Finish the windows code example.
+
+- Consider adding utility function to preload common font characters.
+- Consider implementing sound groups & effects.
+- Consider adding support for using a tileset, instead of a font.
+- Consider adding gamepad support.
+- Consider adding HTTP support.
+- Consider adding multiplayer support.
+- Consider adding multithreading.
