@@ -3,22 +3,27 @@
 - Finish tutorial guide & examples.
 - There is a percievable stutter in the window being re-drawn.
   - Could be related to updating/loading the font texture?
-- Do a commenting run.
-  - Update the API documentation.
-    - Add *BaseObject* properties/functions.
-    - Add the *GameScene*, *Background*, *FontAtlas*, *ShaderProgram*, *Window* and serialisation properties/functions.
-    - Update the *MenuObject* and *MenuOption* properties/functions.
+- Update the API documentation.
+  - Add *BaseObject* properties/functions.
+  - Add the *GameScene*, *Background*, *FontAtlas*, *ShaderProgram*, *Window* and serialisation properties/functions.
+  - Update the *MenuObject* and *MenuOption* properties/functions.
 - Add utility functions for converting time points in-between:
   - Milliseconds (ms)
   - Seconds (as floating-point)
   - Stringified times (e.g. "h:m:s")
   - Audio PCM frames (not to be made available in the API, only used for *Audio* functions)
 - Add a *CharacterSet* class.
-  - Bind the *IndexUtils* functions to this class.
+  - Add an overload in the *IndexUtils* functions for this class.
+- Extend *Background* and *FontAtlas* as *BaseObjects*.
+  - Add lists for pre and post functions.
+  - Add a list of update functions, that *EventListener*, *GameObject*, *GameScene* and *TimedFunction* attach to.
+- Add *Background*, *CharacterSet*, *FontAtlas* and *GameScene* to the serialisation functions.
 - Add validation to all `set`-type methods.
 - Add borderless support for non-default *GameScenes*.
 - Add function to retrieve objects by ID/type.
 - Make logging for font atlas, objects, etc. more verbose.
+- Add a *StopAllSounds* function.
+- Add support for GLM matrix types in Lua.
 - Set up Z-ordering for *Object*s, or implement layers.
 - Give *Texture* a usertype.
 - Figure out how to implement array uniforms in *rendering/ShaderProgram*.
