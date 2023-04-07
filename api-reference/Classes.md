@@ -1,4 +1,4 @@
-# Classes
+# C++ Classes
 
 ## Background
 
@@ -85,11 +85,36 @@ Used to measure the duration of time between when the *Timer* is started/paused/
 - *intervalMs()* `number` Returns the amount of time, in milliseconds (ms), since the timer was started or since this function was last called.
 - *intervalSecs()* `number` Returns the amount of time, in seconds, since the timer was started or since this function was last called.
 
+## Window
+
+Manages the window for a *GameScene*.
+
+### Parameters
+
+- *title* `string` The title that is displayed in the window's titlebar.
+- *position* `ivec2` The position of the window in the user's screen, in pixels (px).
+- *size* `ivec2` The size of the window, in pixels (px).
+- *resizable* `boolean` Can the window be resized by the user?
+- *minimised* `boolean` Is the window minimised?
+- *maximised* `boolean` Is the window maximised?
+- *captured* `boolean` Is the window capturing mouse input?
+- *clearColour* `vec4` The colour used to clear the window before rendering.
+- *closeBehaviour* `number` Defines how the window should act when the user closes it. See *Values.CLOSE_LOGIC* for possible values.
+
+### Functions
+
+- *centerPosition()* `void` Centers the window within the user's screen.
+- *restore()* `void` Restores the window to its original size.
+- *show()* `void` Makes the window visible to the user.
+- *hide()* `void` Hides the window and it's icon in the taskbar from the user.
+
 ---
 
-## BaseObject
+# C++ Classes - Objects
 
-All object classes derive from a base object with the following properties and methods:
+All object-type classes derive from a base class with the following properties and methods:
+
+## BaseObject
 
 ### Properties
 
@@ -132,9 +157,11 @@ Represents an audio file. Requires a type of either:
 
 ## EventListener
 
-- *EventListener( event_type `string`, callback( self `userdata`, data `table` ) => `void` )*
+- *EventListener( event_type `string`, [ game_scene `string` ], callback( self `userdata`, data `table` ) => `void` )*
 
-Listens for events, and triggers a callback function when that event is emitted.
+Listens for events, and triggers a callback function when that event is emitted on the given game scene.
+
+If the game scene is not passed, the default game scene is used.
 
 Callback functions are defined with the following parameters:
 
@@ -143,13 +170,11 @@ Callback functions are defined with the following parameters:
 
 ### Properties
 
-- *active* `boolean` Is the event listener actively listening for events?
 - *type* `string` The type of event being listened for.
 
 ### Functions
 
 - *trigger( data `table` )* `void` Emits the event with the given data.
-- *release()* `void` Destroys the event listener.
 
 ## GameObject
 
@@ -157,21 +182,45 @@ Callback functions are defined with the following parameters:
 
 Represents an object on the screen, containing a set of *Character*s.
 
+If the game scene is not passed, the default game scene is used.
+
 **NB**: Any *Character*s with an empty character (i.e. '') are not drawn, background colour and all.  To render the background colour, set the character to a space (i.e. ' ').
 
 ### Properties
 
 - *position* `ivec2` The position of the object in the window.
 - *size* `ivec2` The number of rows/columns that represent the object.
-- *active* `boolean` Is this object active?
 - *data* `table` Returns the *Character* data in the object.
 
 ### Functions
 
-- *set( func( data `table`, index `number`, character `Character` ) => `void` )* `void` Runs a user-defined function on every *Character* in the object.
-- *release()* `void` Destroys the object and removes it from the window.
+- *set( func( data `table`, index `number` ) => `Character` )* `void` Runs a user-defined function on every *Character* in the object.
+
+## GameScene
+
+- *GameScene( name `string` )*
+
+Displays a window on the user's screen, which other *GameObject*s can render to.
+
+### Properties
+
+- *name* `string` The name of the game scene.
+- *background* `Background` The background image displayed behind the game scene.
+- *charmap* `CharacterMap` The map of `Character`s rendered to the game scene.
+- *font* `FontAtlas`
+- *fontSize* `number`
+- *backgroundShader* `Shader`
+- *textShader* `Shader`
+- *window* `Window`
+
+### Functions
+
+- *preventClose()* `void` Prevents the game scene from being closed by user input.
+- *resizeToFit()* `void` Resizes the game scene window to fit it's character map.
 
 ---
+
+# Lua Classes - Objects
 
 The following classes are Lua-made extensions of *GameObject*.
 
