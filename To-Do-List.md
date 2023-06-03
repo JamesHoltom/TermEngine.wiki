@@ -3,40 +3,25 @@
 - Finish tutorial guide & examples.
 - There is a percievable stutter in the window being re-drawn.
   - Could be related to updating/loading the font texture?
-- Update the API documentation.
-  - Add *BaseObject* properties/functions.
-  - Add the *GameScene*, *Background*, *FontAtlas*, *ShaderProgram*, *Window* and serialisation properties/functions.
-  - Update the *MenuObject* and *MenuOption* properties/functions.
-- Add utility functions for converting time points in-between:
-  - Milliseconds (ms)
-  - Seconds (as floating-point)
-  - Stringified times (e.g. "h:m:s")
-  - Audio PCM frames (not to be made available in the API, only used for *Audio* functions)
-- Add a *CharacterSet* class.
-  - Add an overload in the *IndexUtils* functions for this class.
-- Extend *Background* and *FontAtlas* as *BaseObjects*.
-  - Add lists for pre and post functions.
-  - Add a list of update functions, that *EventListener*, *GameObject*, *GameScene* and *TimedFunction* attach to.
-- Add *Background*, *CharacterSet*, *FontAtlas* and *GameScene* to the serialisation functions.
+- Add an overload in the *IndexUtils* functions for the *AnimationFrame* struct.
+- Add *Background*, *CharacterSet*, *FontAtlas*, *GameScene*, *AnimationFrame* and *AnimationState* to the serialisation functions.
 - Add validation to all `set`-type methods.
-- Add borderless support for non-default *GameScenes*.
+- Add borderless support for *GameScenes*.
+  - Add a keybind to hard-quit the program, ignoring the return value of the *Quit* event.
 - Add function to retrieve objects by ID/type.
-- Make logging for font atlas, objects, etc. more verbose.
+- Make logging for usertypes more verbose.
 - Add a *StopAllSounds* function.
 - Add support for GLM matrix types in Lua.
 - Set up Z-ordering for *Object*s, or implement layers.
-- Give *Texture* a usertype.
-- Figure out how to implement array uniforms in *rendering/ShaderProgram*.
+- Figure out how to implement array uniforms in *ShaderProgram*.
 - Add support for getting command-line arguments.
-  - Add CL flag for hiding the default scene on startup.
+  - Add CL flags for setting position/size and hiding the default scene on startup.
 - Add support for rounding to *x* places.
 - Add text-align, justification and RTL support for *TextObject*s.
-  - Add support for Unicode.
 - Add support for text-editing.
   - Create a *FieldObject*, *ButtonObject*, etc.
 - Add bindable key-actions (can do this via Lua).
 - Add *project.load()* and *project.reload()* functions to *ScriptInterface*.
-- Add the ability to draw sprites from a file. Also consider how animated sprites could be implemented.
 - Add the concept of *Particle*s.
 - Finish Sudoku game.
 - Finish Minesweeper.
@@ -44,10 +29,8 @@
   - Add keybinds for starting new game, resizing board, etc.
 - Finish the windows code example.
 
-- Consider adding utility function to preload common font characters.
 - Consider implementing sound groups & effects.
 - Consider adding support for using a tileset, instead of a font.
 - Consider adding gamepad support.
 - Consider adding HTTP support.
-- Consider adding multiplayer support.
-- Consider adding multithreading.
+- Consider adding multithreading for rendering/scripts.
