@@ -1,36 +1,47 @@
 # Todo List
 
+## Repo
+
 - Finish tutorial guide & examples.
-- There is a percievable stutter in the window being re-drawn.
-  - Could be related to updating/loading the font texture?
-- Add an overload in the *IndexUtils* functions for the *AnimationFrame* struct.
-- Add *Background*, *CharacterSet*, *FontAtlas*, *GameScene*, *AnimationFrame* and *AnimationState* to the serialisation functions.
-- Add validation to all `set`-type methods.
-- Add borderless support for *GameScenes*.
-  - Add a keybind to hard-quit the program, ignoring the return value of the *Quit* event.
-- Add function to retrieve objects by ID/type.
-- Make logging for usertypes more verbose.
-- Add a *StopAllSounds* function.
-- Add support for GLM matrix types in Lua.
-- Set up Z-ordering for *Object*s, or implement layers.
-- Figure out how to implement array uniforms in *ShaderProgram*.
-- Add support for getting command-line arguments.
-  - Add CL flags for setting position/size and hiding the default scene on startup.
-- Add support for rounding to *x* places.
-- Add text-align, justification and RTL support for *TextObject*s.
-- Add support for text-editing.
-  - Create a *FieldObject*, *ButtonObject*, etc.
-- Add bindable key-actions (can do this via Lua).
-- Add *project.load()* and *project.reload()* functions to *ScriptInterface*.
-- Add the concept of *Particle*s.
+- Update the API documentation.
+- Update the README.
+- Write up a full testing plan.
 - Finish Sudoku game.
 - Finish Minesweeper.
   - Implement flood-fill for revealing empty tiles.
   - Add keybinds for starting new game, resizing board, etc.
-- Finish the windows code example.
 
-- Consider implementing sound groups & effects.
-- Consider adding support for using a tileset, instead of a font.
-- Consider adding gamepad support.
-- Consider adding HTTP support.
-- Consider adding multithreading for rendering/scripts.
+## Code
+
+- Add *CharacterSet*, *FontAtlas*, *GameScene*, *AnimationFrame* and *AnimationState* to the serialisation functions.
+- Create form-related objects:
+  - *InputObject*
+  - *NumberInputObject*
+  - *SliderObject*
+  - *2DSliderObject*
+  - *RadioObject*
+  - *CheckboxObject*
+  - *ButtonObject*
+  - *TabMenuObject*
+- Add the following features to *SetText* and *SetMenuOptions*:
+  - Text alignment
+  - RTL support
+  - Overflow control
+
+## Post 1.0
+
+- Add bindable key-actions (can do this via Lua).
+- Add support to set offset, rotation and scale of individual *Character*s.
+- Add manipulation options to the debug window.
+- Implement sound groups & effects.
+- Add gamepad support.
+- Add HTTP + URL support.
+- Add project-level config files for setting the default scene parameters, etc.
+
+## Considerations
+
+- Add support for GLM matrix types in Lua.
+- Add support for using a tileset, instead of a font.
+- Add the concept of *Particle*s.
+- Implement array uniforms in *ShaderProgram*.
+- Add multithreading for rendering/scripts.
