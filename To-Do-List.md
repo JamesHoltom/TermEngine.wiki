@@ -2,17 +2,12 @@
 
 ## Repo
 
-- Update the API documentation.
 - Update the README.
-
-## Code
-
-- Add *CharacterSet*, *FontAtlas*, *GameScene*, *AnimationFrame* and *AnimationState* to the serialisation functions.
 
 ## Post 0.9
 
+- Add *CharacterSet*, *FontAtlas* and *GameScene* to the serialisation functions.
 - Create form-related objects:
-  - *InputObject*
   - *NumberInputObject*
   - *SliderObject*
   - *2DSliderObject*
@@ -20,8 +15,16 @@
   - *CheckboxObject*
   - *ButtonObject*
   - *TabMenuObject*
+- Extend the *InputObject* with more features, such as:
+  - Validation
+  - Max length
+  - Dragging the cursor to highlight text
 - Review the current API, and address areas of concern. Notably:
+  - Move the *Background* back to a resource, and the position/size/colour field into *GameScene*.
+  - In any function that takes a *GameScene* as a string name, should also overload to take a raw pointer to the *GameScene* itself.
   - The conversion functions (i.e. position <-> row-column <-> index) should have an extra parameter on non-*GameScene* types to indicate if the given value is absolute (i.e. relative to the game scene), rather than relative to the object.
+  - Usertypes should take Lua-based indices, rather than C-based indices.
+  - Deserialisation should occur for a given *GameScene*, especially where *GameObjects* are serialised.
   - *GameScene*s should not be tied to *Window*s. This was an oversight, and should be fixed to allow changing *GameScene*s without having to create a new *Window*.
   - *GameObject*s, like *AnimationFrames*, should make use of *CharacterMap*s, rather than a vector of *Character*s.
   - *CharacterMap*s should not have a position value. This only applies to classes like the *GameObject*.
@@ -51,6 +54,7 @@
 
 ## Considerations
 
+- Add a *File* resource, which maintains a file handle.
 - Add support for GLM matrix types in Lua.
 - Add support for using a tileset, instead of a font.
 - Add the concept of *Particle*s.
