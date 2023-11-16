@@ -30,6 +30,14 @@ Fires when the player releases a key.
 - *numlock* `boolean` Is NumLock enabled?
 - *scrolllock* `boolean` Is ScrollLock enabled?
 
+## text_input
+
+Fires when *Text Input* mode is enabled, and the player finishes typing a text composition (i.e. characters that require more than 1 key presses to type, like Chinese, Japanese or Korean characters).
+
+### Data Properties
+
+- *text* `string` The composited character.
+
 ## mouse_down
 
 Fires when the player presses a button on the mouse.
@@ -38,7 +46,8 @@ Fires when the player presses a button on the mouse.
 
 - *button* `number` The button that was pressed. See the [mouse variables](https://github.com/JamesHoltom/TermEngine/wiki/API-Reference#mouse) for button names.
 - *clicks* `number` The number of times the button was pressed. I.e. a single click returns 1, and a double click returns 2.
-- *position* `ivec2` The position of the mouse when the button was pressed.
+- *position* `Ivec2` The position of the mouse when the button was pressed, in pixels (px).
+- *rowcol* `Ivec2` The row/column of the scene where the mouse button was pressed.
 
 ## mouse_up
 
@@ -48,7 +57,8 @@ Fires when the player releases a button on the mouse.
 
 - *button* `number` The button that was released. See the [mouse variables](https://github.com/JamesHoltom/TermEngine/wiki/API-Reference#mouse) for button names.
 - *clicks* `number` The number of times the button was pressed. I.e. a single click returns 1, and a double click returns 2.
-- *position* `ivec2` The position of the mouse when the button was released.
+- *position* `Ivec2` The position of the mouse when the button was released, in pixels (px).
+- *rowcol* `Ivec2` The row/column of the scene where the mouse button was released.
 
 ## mouse_move
 
@@ -56,8 +66,9 @@ Fires when the player moves the mouse.
 
 ### Data Properties
 
-- *movement* `ivec2` The amount the mouse has moved by.
-- *position* `ivec2` The new position of the mouse.
+- *movement* `Ivec2` The amount the mouse has moved by.
+- *position* `Ivec2` The new position of the mouse.
+- *rowcol* `Ivec2` The row/column of the scene the mouse button has moved to.
 
 ## mouse_scroll
 
@@ -65,43 +76,31 @@ Fires when the player moves the scroll wheel on the mouse.
 
 ### Data Properties
 
-- *movement* `ivec2` The amount the scroll wheel has moved by.
+- *movement* `Ivec2` The amount the scroll wheel has moved by.
 
 ## window_keyboard_focus
 
-Fires when the window gains keyboard focus.
-
-TODO: Explain the difference between mouse and keyboard focus.
+Fires when the window gains keyboard focus (i.e. the window is selected and becomes active).
 
 ## window_keyboard_blur
 
-Fires when the window loses keyboard focus.
-
-TODO: Explain the difference between mouse and keyboard focus.
+Fires when the window loses keyboard focus (i.e. annother window is selected and this window becomes inactive).
 
 ## window_mouse_focus
 
-Fires when the window gains mouse focus.
-
-TODO: Explain the difference between mouse and keyboard focus.
+Fires when the window gains mouse focus (i.e. the mouse is hovering over this window).
 
 ## window_mouse_blur
 
-Fires when the window loses mouse focus.
-
-TODO: Explain the difference between mouse and keyboard focus.
+Fires when the window loses mouse focus (i.e. the mouse is no longer hovering over this window).
 
 ## window_hidden
 
-Fires when the window is hidden.
-
-TODO: Explain what showing/hiding the window does.
+Fires when the window has been hidden with *window.hide()*.
 
 ## window_shown
 
-Fires when the window is shown.
-
-TODO: Explain what showing/hiding the window does.
+Fires when the window has been revealed with *window.show()*.
 
 ## window_minimised
 
@@ -121,7 +120,7 @@ Fires when the window is moved.
 
 ### Data Properties
 
-- *position* `ivec2` The new position of the window.
+- *position* `Ivec2` The new position of the window, in pixels (px).
 
 ## window_resized
 
@@ -129,4 +128,4 @@ Fires when the window is resized.
 
 ### Data Properties
 
-- *size* `ivec2` The new size of the window.
+- *size* `Ivec2` The new size of the window, in pixels (px).

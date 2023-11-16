@@ -16,20 +16,28 @@ Fires every frame.
 
 ## Quit
 
-*Quit()* `boolean`
+*Quit()* `void`
 
 Fires when the user closes TermEngine.
-
-If *false* is returned here, the application will not close.
 
 ---
 
 - *getIndexFromPosition( size `Ivec2`, position `Ivec2` )* `number` Returns the data index for the given position.
-- *getRowColFromPosition( position `Ivec2` )* `Ivec2` Returns the row/column for the given position.
 - *getPositionFromIndex( size `Ivec2`, index `number` )* `Ivec2` Returns the position for the given data index.
-- *getRowColFromIndex( size `Ivec2`, index `number` )* `Ivec2` Returns the row/column for the given data index.
-- *getIndexFromRowCol( size `Ivec2`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getRowColFromPosition( position `Ivec2` )* `Ivec2` Returns the row/column for the given position.
 - *getPositionFromRowCol( rowcol `Ivec2` )* `Ivec2` Returns the position for the given row/column.
+- *getRowColFromIndex( size `Ivec2`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getRowColFromIndex( character_map `CharacterMap`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getRowColFromIndex( object `GameObject`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getRowColFromIndex( frame `AnimationFrame`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getRowColFromIndex( scene `GameScene`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getRowColFromIndex( window `GameWindow`, index `number` )* `Ivec2` Returns the row/column for the given data index.
+- *getIndexFromRowCol( size `Ivec2`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getIndexFromRowCol( character_map `CharacterMap`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getIndexFromRowCol( object `GameObject`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getIndexFromRowCol( frame `AnimationFrame`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getIndexFromRowCol( scene `GameScene`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
+- *getIndexFromRowCol( window `GameWindow`, rowcol `Ivec2` )* `number` Returns the data index for the given row/column.
 - *getEventListenerById( id `number` )* `EventListener` Returns the *EventListener* with the given ID.
 - *getGameObjectById( id `number` )* `GameObject` Returns the *GameObject* with the given ID.
 - *getTimedFunctionById( id `number` )* `TimedFunction` Returns the *TimedFunction* with the given ID.
@@ -37,7 +45,7 @@ If *false* is returned here, the application will not close.
 
 ## audio
 
-- *audio.play( filepath `string` )* `void` Plays an audio file, without making it a resource.
+- *audio.play( filepath `string` )* `void` Loads an audio file directly and plays it, without making it a resource. Useful for small sound clips.
 - *audio.stopAll()* `void` Stops all *Audio* resources.
 - *masterVolume* `number` The master audio volume.
 
@@ -84,13 +92,17 @@ If *false* is returned here, the application will not close.
 - *mouse.isDown( button `number` )* `boolean` Checks if a button is being held down.
 - *mouse.isPressed( button `number` )* `boolean` Checks if a button has been pressed.
 - *mouse.isReleased( button `number` )* `boolean` Checks if a button has been released.
-- *mouse.getPosition* `Ivec2` Returns the position of the mouse, in pixels (px).
-- *mouse.getMovement* `Ivec2` Returns the amount of mouse movement since the last frame, in pixels (px).
+- *mouse.getPosition()* `Ivec2` Returns the position of the mouse, in pixels (px).
+- *mouse.getMovement()* `Ivec2` Returns the amount of mouse movement since the last frame, in pixels (px).
 
 ## project
 
 - *project.load( filepath `string` )* `void` Unloads the current project and loads the project at the given filepath.
 - *project.reload()* `void` Unloads and reloads the current project.
+
+## resources
+
+- *resources.remove( name `Animation|Audio|Background|Font|ShaderProgram|string` )* `void` Removes the given resource.
 
 ## textInput
 

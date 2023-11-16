@@ -1,10 +1,10 @@
 # Game Objects
 
+## Base Object
+
 All object-type classes derive from a base class with the following properties and methods.
 
 Any objects that have the *active* flag set to `false` will not render, and will not be updated.
-
-## BaseObject
 
 ### Properties
 
@@ -14,7 +14,8 @@ Any objects that have the *active* flag set to `false` will not render, and will
 
 ### Functions
 
-- *release()* `void` Destroys the object and removes it from the *GameScene*.
+- *release()* `void` Marks the object for removal at the end of the frame.
+- *preventRelease()* `void` Un-marks the object for removal.
 
 ---
 
@@ -31,16 +32,15 @@ If the game scene is not passed, the default game scene is used.
 ### Properties
 
 - *position* `ivec2` The position of the object in the window.
-- *size* `ivec2` The number of rows/columns that represent the object.
 - *layer* `number` The layer (or Z-index) for this object. Objects on higher layers will be rendered on top of those with lower values.
-- *data* `table` The *Character* data in the object.
+- *characterMap* `CharacterMap` The *Character* data in the object.
 - *hovering* `boolean` Is the mouse currently hovering over this object?
 - *animation* `AnimationState` The *AnimationState* for this object.
 - *gameScene* `GameScene` The *GameScene* this object renders on.
 
 ### Functions
 
-- *set( func( data `table`, index `number` ) => `Character` )* `void` Runs a user-defined function on every *Character* in the object.
+- *set( func( data `table`, index `number` ) => `Character` )* `void` Runs a user-defined function to set the *Character*s in the list of data.
 - *moveToGameScene( game_scene `GameScene` )* `void` Moves the object to the given *GameScene*.
 - *copyToGameScene( game_scene `GameScene` )* `GameObject` Copies the object to the given *GameScene* and returns it.
 
@@ -60,13 +60,13 @@ Used to delay the execution of a function by a set amount of time.
 
 ---
 
-The following classes are Lua-made extensions of *GameObject*.
+The following classes are Lua-made implementations of *GameObject*.
 
 ## BoxObject
 
 - *BoxObject( position `Ivec2`, size `Ivec2`, game_scene `string` )*
 
-Extends the *GameObject* usertype to make drawing boxes simpler.
+Implements the *GameObject* usertype to make drawing boxes simpler.
 
 ### Properties
 
@@ -87,7 +87,7 @@ Extends the *GameObject* usertype to make drawing boxes simpler.
 
 - *InputObject( position `Ivec2`, size `Ivec2`, game_scene `string` )*
 
-Extends the *GameObject* usertype to make writing text simpler.
+Implements the *GameObject* usertype to make user input simpler.
 
 ### Properties
 
@@ -112,7 +112,7 @@ Extends the *GameObject* usertype to make writing text simpler.
 
 - *LineObject( start `Ivec2`, end `Ivec2`, character `Character`, game_scene `string` )*
 
-Extends the *GameObject* usertype to make drawing lines simpler.
+Implements the *GameObject* usertype to make drawing lines simpler.
 
 ### Properties
 
@@ -132,7 +132,7 @@ Extends the *GameObject* usertype to make drawing lines simpler.
 
 - *MenuObject( position `Ivec2`, game_scene `string` )*
 
-Extends the *GameObject* usertype to make menus simpler to setup.
+Implements the *GameObject* usertype to make menus simpler to setup.
 
 ### Properties
 
@@ -154,7 +154,7 @@ Extends the *GameObject* usertype to make menus simpler to setup.
 
 - *TextObject( position `Ivec2`, size `Ivec2`, game_scene `string` )*
 
-Extends the *GameObject* usertype to make writing text simpler.
+Implements the *GameObject* usertype to make writing text simpler.
 
 ### Properties
 

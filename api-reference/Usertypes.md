@@ -2,12 +2,11 @@
 
 ## AnimationFrame
 
-Stores a map of *Character*s that represents a frame of animation.
+Represents a frame of animation within an *Animation*.
 
 ### Properties
 
-- *data* `table` The *Character* data in the frame.
-- *size* `Ivec2` The size of the frame, in rows/columns.
+- *characterMap* `CharacterMap` The *Character* data in the frame.
 - *offset* `Ivec2` The offset of the frame, relative to the *GameObject*.
 - *addedDuration* `number` The additional delay for this frame, in milliseconds (ms).
 
@@ -38,19 +37,20 @@ Used to queue and manage *Animation*s to be rendered to a *GameObject*.
 
 ## Background
 
-Displays a background in a *GameScene*.
+Displays a background texture in a *GameWindow*.
 
 ### Properties
 
-- *position* `Ivec2` The position of the background in the *GameScene*, in pixels (px).
-- *size* `Ivec2` The size of the background in the *GameScene*, in pixels (px).
-- *imageSize* `Ivec2` The size of the background texture, in pixels (px).
+- *position* `Ivec2` The position of the background in the *GameWindow*, in pixels (px).
+- *size* `Ivec2` The size of the background in the *GameWindow*, in pixels (px).
 - *colour* `Vec4` The colour of the background.
 - *source* `string` The filepath to the background texture.
+- *loaded* `boolean` Is a background texture currently loaded?
 
 ### Functions
 
-- *reset()* `void` Resets the position and size of the background in the *GameScene*.
+- *reset()* `void` Resets the position, size and colour of the background in the *GameWindow*.
+- *remove()* `void` Removes the background texture, if set.
 
 ## Character
 
@@ -68,13 +68,20 @@ Represents a character in a *GameScene*, with its foreground/background colours.
 
 ## CharacterMap
 
-Holds the list of characters for a *GameScene*.
+- *CharacterMap()*
+- *CharacterMap( size `Ivec2`, data `table` )*
+
+Manages a list of *Character*s, and how they are rendered to the window.
 
 ### Properties
 
-- *position* `Ivec2` The position of the character map in the *GameScene*, in pixels (px).
+- *data* `table` The list of *Character* data.
 - *size* `Ivec2` The size of the character map, in rows/columns.
 - *hideEmptyCharacters* `boolean` Should empty characters display their background colour?
+
+### Functions
+
+- *set( func `function` )* `void` Runs a user-defined function to set the *Character*s in the list of data.
 
 ## EventListener
 
@@ -91,6 +98,8 @@ Callback functions are defined with the following parameters:
 
 ### Properties
 
+- *id* `number` The ID of the listener.
+- *active* `boolean` Whether events are actively being listening for.
 - *type* `string` The type of event being listened for.
 - *timesFired* `number` The number of times this listener has been triggered.
 
@@ -102,25 +111,44 @@ Callback functions are defined with the following parameters:
 
 - *GameScene( name `string` )*
 
-Displays a window on the user's screen, which other *GameObject*s can render to.
+Manages a scene, which *GameObject*s can be added to and rendered to a *GameWindow*.
 
 ### Properties
 
-- *name* `string` The name of the game scene.
-- *background* `Background` The background image displayed behind the game scene.
-- *charmap* `CharacterMap` The map of *Character*s rendered to the game scene.
-- *font* `Font` The *Font* used to render *Character*s with.
-- *fontSize* `number` The font size to render *Character*s at.
-- *backgroundShader* `Shader` The *ShaderProgram* used to render the *Background*.
-- *textShader* `Shader`The *ShaderProgram* used to render the *Character*s.
-- *window* `Window` The *Window* this game scene renders to.
+- *name* `string` The name of the scene.
+- *characterMap* `CharacterMap` The map of *Character*s rendered to the game scene.
+- *gameWindow* `GameWindow` The *GameWindow* this scene is rendering to.
+- *onInit* `function` The user-defined function to run when the scene is loaded.
+- *onLoop* `function` The user-defined function to run every frame the scene is active.
+- *onQuit* `function` The user-defined function to run when the scene is unloaded.
 
 ### Functions
 
 - *close()* `void` Closes the game scene, removing the window and associated game objects.
 - *preventClose()* `void` Prevents the game scene from being closed by user input.
-- *resizeToCharacterMap()* `void` Resizes the game scene window to fit it's character map.
-- *resizeToWindow()* `void` Resizes the game scene character map to fit it's window.
+
+## GameWindow
+
+- *GameWindow*
+
+Displays a window on the user's screen, and is used to render the contents of a *GameScene*.
+
+### Properties
+
+- *background* `Background` The background image displayed behind the game scene.
+- *font* `Font` The *Font* used to render *Character*s with.
+- *fontSize* `number` The font size to render *Character*s at.
+- *backgroundShader* `Shader` The *ShaderProgram* used to render the *Background*.
+- *textShader* `Shader`The *ShaderProgram* used to render the *Character*s.
+- *window* `Window` The *Window* this game scene renders to.
+- *gameScene* `GameScene` The *GameScene* currently being run.
+- *closeBehaviour* `number` How the window will act when the user closes the window. Values are *0* for hiding the window, *1* for closing the window and *2* for quitting the entire program.
+
+### Functions
+
+- *reloadGameScene()* `void` Reloads the current game scene.
+- *resizeToCharacterMap()* `void` Resizes the game window to fit it's character map.
+- *resizeToWindow()* `void` Resizes the current *GameScene*'s character map to fit the window.
 
 ## Timer
 
@@ -145,7 +173,7 @@ Used to measure the duration of time between when the *Timer* is started/paused/
 
 ## Window
 
-Manages the window for a *GameScene*.
+Manages the window handle for a *GameWindow*.
 
 ### Parameters
 
@@ -159,7 +187,6 @@ Manages the window for a *GameScene*.
 - *captured* `boolean` Is the window capturing mouse input?
 - *clearColour* `Vec4` The colour used to clear the window before rendering.
 - *renderMode* `boolean` Does the window render a wireframe, or a filled picture?
-- *closeBehaviour* `number` Defines how the window should act when the user closes it. See *Values.CLOSE_LOGIC* for possible values.
 
 ### Functions
 

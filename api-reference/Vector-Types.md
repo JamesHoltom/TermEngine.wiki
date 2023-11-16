@@ -20,8 +20,8 @@ A 2-dimensional vector, that takes integer numbers.
 - *abs()* `Ivec2` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Ivec2` )* `Ivec2` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Ivec2` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Ivec2` )* `Ivec2` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Ivec2` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Ivec2` )* `Ivec2` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Ivec2` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Ivec2`, max `Ivec2` )* `Ivec2` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Ivec2` Returns the vector, with each component clamped to the minimum/maximum values.
 
@@ -48,8 +48,8 @@ A 2-dimensional vector, that takes floating-point numbers.
 - *abs()* `Vec2` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Vec2` )* `Vec2` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Vec2` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Vec2` )* `Vec2` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Vec2` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Vec2` )* `Vec2` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Vec2` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Vec2`, max `Vec2` )* `Vec2` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Vec2` Returns the vector, with each component clamped to the minimum/maximum values.
 
@@ -77,8 +77,8 @@ A 3-dimensional vector, that takes integer numbers.
 - *abs()* `Ivec3` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Ivec3` )* `Ivec3` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Ivec3` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Ivec3` )* `Ivec3` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Ivec3` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Ivec3` )* `Ivec3` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Ivec3` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Ivec3`, max `Ivec3` )* `Ivec3` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Ivec3` Returns the vector, with each component clamped to the minimum/maximum values.
 
@@ -109,8 +109,8 @@ A 3-dimensional vector, that takes floating-point numbers.
 - *abs()* `Vec3` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Vec3` )* `Vec3` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Vec3` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Vec3` )* `Vec3` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Vec3` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Vec3` )* `Vec3` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Vec3` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Vec3`, max `Vec3` )* `Vec3` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Vec3` Returns the vector, with each component clamped to the minimum/maximum values.
 
@@ -142,8 +142,8 @@ A 4-dimensional vector, that takes integer numbers.
 - *abs()* `Ivec4` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Ivec4` )* `Ivec4` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Ivec4` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Ivec4` )* `Ivec4` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Ivec4` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Ivec4` )* `Ivec4` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Ivec4` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Ivec4`, max `Ivec4` )* `Ivec4` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Ivec4` Returns the vector, with each component clamped to the minimum/maximum values.
 
@@ -178,7 +178,7 @@ A 4-dimensional vector, that takes floating-point numbers.
 - *abs()* `Vec4` Returns the vector, with the components converted to their absolute values.
 - *min( rhs `Vec4` )* `Vec4` Returns the vector, with the components set to the lesser value of each vector.
 - *min( rhs `number` )* `Vec4` Returns the vector, with the components set to the lesser value of the vector/number.
-- *min( rhs `Vec4` )* `Vec4` Returns the vector, with the components set to the greater value of each vector.
-- *min( rhs `number` )* `Vec4` Returns the vector, with the components set to the greater value of the vector/number.
+- *max( rhs `Vec4` )* `Vec4` Returns the vector, with the components set to the greater value of each vector.
+- *max( rhs `number` )* `Vec4` Returns the vector, with the components set to the greater value of the vector/number.
 - *clamp( min `Vec4`, max `Vec4` )* `Vec4` Returns the vector, with each component clamped to the minimum/maximum values.
 - *clamp( min `number`, max `number` )* `Vec4` Returns the vector, with each component clamped to the minimum/maximum values.

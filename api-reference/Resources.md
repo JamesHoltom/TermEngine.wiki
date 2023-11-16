@@ -1,8 +1,8 @@
 # Resources
 
-All resource-type classes derive from a base class with the following properties and methods.
+## Base Resource
 
-## BaseResource
+All resource-type classes derive from a base class with the following properties and methods.
 
 ### Properties
 
@@ -11,7 +11,8 @@ All resource-type classes derive from a base class with the following properties
 
 ### Functions
 
-- *release()* `void` Destroys the resource.
+- *release()* `void` Marks the resource for removal at the end of the frame.
+- *preventRelease()* `void` Un-marks the resource for removal.
 
 ---
 
@@ -64,15 +65,23 @@ Represents an audio file. Requires a type of either:
 
 ## Font
 
-Manages a font for a *GameScene*.
+Manages a font for a *GameWindow*.
 
 ### Functions
 
 - *characterSize( fontSize `number` )* `Ivec2` Returns the size of a character for a given font size, in pixels (px).
 
+## Image
+
+Manages a texture that is drawn by a *Background*.
+
+### Properties
+
+- *size* `Ivec2` The size of the image, in pixels (px).
+
 ## ShaderProgram
 
-Manages the shader that renders to a *GameScene*.
+Manages the shader that renders to a *GameWindow*.
 
 The *setUniform* function takes the following data types as an input value:
 
