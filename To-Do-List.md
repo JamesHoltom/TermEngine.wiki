@@ -9,15 +9,14 @@
 - Write up a full testing plan.
 - Fix the default window not hiding/quitting the application after being closed, if other windows exist.
 - Create form-related objects:
-  - *LabelObject*
-    - Add option to match associated control's colours.
-  - *NumberInputObject*
-  - *SliderObject*
-  - *2DSliderObject*
-  - *RadioObject*
-  - *CheckboxObject*
-  - *ButtonObject*
-  - *TabMenuObject*
+  - *SliderControl*
+  - *2DSliderControl*
+  - *RadioControl*
+  - *CheckboxControl*
+  - *ButtonControl*
+  - *TabMenuControl*
+- Add option to match *LabelControl* colours wih its associated control.
+- Add optional buttons to *NumberControl* to increment/decrement value in steps.
 - Add the following features to *SetText* and *SetMenuOptions*:
   - Text alignment + justification
   - Omit spaces at the end of lines
