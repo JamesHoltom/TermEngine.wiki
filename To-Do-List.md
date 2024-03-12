@@ -7,6 +7,7 @@
 ## Post 1.0
 
 - Write up a full testing plan.
+- Add *FormObject* and associated controls to the wiki.
 - Finish tutorial guide & examples.
 - Create form controls:
   - *SliderControl*
