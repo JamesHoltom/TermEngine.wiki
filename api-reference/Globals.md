@@ -61,6 +61,14 @@ Fires when the user closes TermEngine.
 - *clipboard.get()* `string` Returns the data in the clipboard.
 - *clipboard.set( data `string` )* Copies the given data to the clipboard.
 
+## closeBehaviour
+
+**NB**: The default window cannot be configured to use any value other than *QUIT*.
+
+- *HIDE* `number` Configures a *GameWindow* to hide itself (i.e. calling *Hide()*) when the user closes it.
+- *CLOSE* `number` Configures a *GameWindow* to close (i.e. calling *Close()*) when the user closes it.
+- *QUIT* `number` Configures a *GameWindow* to quit the program (i.e. calling *Quit()*) when the user closes it.
+
 ## fps
 
 - *fps.print()* `void` Prints framerate information to the log.
